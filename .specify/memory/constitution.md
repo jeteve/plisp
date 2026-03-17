@@ -28,6 +28,8 @@ Sync Impact Report:
 The main programming language is Python. This must use modern tooling like uv for projet structure and dependencies management, pytests for tests,
 tests for code coverage. For linting and formatting code, ruff is used.
 
+Always prefer pattern matching to multiple if statements. In general, reserve if statement to places where there's only 2 possible branches.
+
 ### Code Quality
 All code must be idiomatic, readable, and maintainable. We prioritize simple abstractions over clever ones and strictly follow linting and formatting standards. Code reviews must verify architectural alignment and adherence to these standards.
 
