@@ -12,29 +12,30 @@ def env():
 def test_eight_queens(env):
     program = """
     (progn
+      (defun abs (x)
+        (if (< x 0) (- x) x))
+
       (defun safe (c board d)
         (if board
             (if (= c (car board))
                 0
-                (if (= (- c (car board)) d)
+                (if (= (abs (- c (car board))) d)
                     0
-                    (if (= (- (car board) c) d)
-                        0
-                        (safe c (cdr board) (+ d 1)))))
+                    (safe c (cdr board) (+ d 1))))
             1))
 
       (defun try-cols (n board c size)
-        (if (= c 0)
-            0
+        (if (> c 0)
             (+ (if (safe c board 1)
                    (solve (- n 1) (cons c board) size)
                    0)
-               (try-cols n board (- c 1) size))))
+               (try-cols n board (- c 1) size))
+            0))
 
       (defun solve (n board size)
-        (if (= n 0)
-            1
-            (try-cols n board size size)))
+        (if (> n 0)
+            (try-cols n board size size)
+            1))
 
       (solve 4 '() 4))
     """
@@ -44,29 +45,30 @@ def test_eight_queens(env):
 def test_eight_queens_full(env):
     program = """
     (progn
+      (defun abs (x)
+        (if (< x 0) (- x) x))
+
       (defun safe (c board d)
         (if board
             (if (= c (car board))
                 0
-                (if (= (- c (car board)) d)
+                (if (= (abs (- c (car board))) d)
                     0
-                    (if (= (- (car board) c) d)
-                        0
-                        (safe c (cdr board) (+ d 1)))))
+                    (safe c (cdr board) (+ d 1))))
             1))
 
       (defun try-cols (n board c size)
-        (if (= c 0)
-            0
+        (if (> c 0)
             (+ (if (safe c board 1)
                    (solve (- n 1) (cons c board) size)
                    0)
-               (try-cols n board (- c 1) size))))
+               (try-cols n board (- c 1) size))
+            0))
 
       (defun solve (n board size)
-        (if (= n 0)
-            1
-            (try-cols n board size size)))
+        (if (> n 0)
+            (try-cols n board size size)
+            1))
 
       (solve 8 '() 8))
     """

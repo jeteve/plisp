@@ -31,6 +31,14 @@ def test_basic_division(env):
     assert evaluate(parse("(/ 10 2)"), env) == LispNumber(5)
     assert evaluate(parse("(/ 10)"), env) == LispNumber(0) # 1 // 10 = 0
 
+def test_basic_comparison(env):
+    assert evaluate(parse("(< 1 2)"), env) == LispNumber(1)
+    assert evaluate(parse("(< 2 2)"), env) == LispNumber(0)
+    assert evaluate(parse("(< 3 2)"), env) == LispNumber(0)
+    assert evaluate(parse("(> 2 1)"), env) == LispNumber(1)
+    assert evaluate(parse("(> 2 2)"), env) == LispNumber(0)
+    assert evaluate(parse("(> 1 2)"), env) == LispNumber(0)
+
 def test_nested_arithmetic(env):
     assert evaluate(parse("(* 2 (+ 3 4))"), env) == LispNumber(14)
     assert evaluate(parse("(+ (* 2 3) (* 4 5))"), env) == LispNumber(26)
@@ -75,3 +83,15 @@ def test_builtin_error_cases(env):
         evaluate(parse("(/ a)"), env)
     with pytest.raises(EvaluationError, match=r"/ requires numbers"):
         evaluate(parse("(/ 10 a)"), env)
+
+    # <
+    with pytest.raises(EvaluationError, match=r"< requires 2 arguments"):
+        evaluate(parse("(< 1)"), env)
+    with pytest.raises(EvaluationError, match=r"< requires numbers"):
+        evaluate(parse("(< 1 a)"), env)
+
+    # >
+    with pytest.raises(EvaluationError, match=r"> requires 2 arguments"):
+        evaluate(parse("(> 1)"), env)
+    with pytest.raises(EvaluationError, match=r"> requires numbers"):
+        evaluate(parse("(> 1 a)"), env)

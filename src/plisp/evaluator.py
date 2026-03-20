@@ -272,6 +272,20 @@ def get_standard_env() -> Environment:
             raise EvaluationError(f"= requires 2 arguments, got {len(args)}")
         return LispNumber(1 if args[0] == args[1] else 0)
 
+    def lt(*args: LispValue) -> LispNumber:
+        if len(args) != 2:
+            raise EvaluationError(f"< requires 2 arguments, got {len(args)}")
+        if not isinstance(args[0], LispNumber) or not isinstance(args[1], LispNumber):
+            raise EvaluationError("< requires numbers")
+        return LispNumber(1 if args[0].value < args[1].value else 0)
+
+    def gt(*args: LispValue) -> LispNumber:
+        if len(args) != 2:
+            raise EvaluationError(f"> requires 2 arguments, got {len(args)}")
+        if not isinstance(args[0], LispNumber) or not isinstance(args[1], LispNumber):
+            raise EvaluationError("> requires numbers")
+        return LispNumber(1 if args[0].value > args[1].value else 0)
+
     def car(*args: LispValue) -> LispValue:
         if len(args) != 1:
             raise EvaluationError(f"car requires exactly 1 argument, got {len(args)}")
@@ -312,6 +326,8 @@ def get_standard_env() -> Environment:
     env.define("*", LispCallable(mul))
     env.define("/", LispCallable(div))
     env.define("=", LispCallable(eq))
+    env.define("<", LispCallable(lt))
+    env.define(">", LispCallable(gt))
     env.define("car", LispCallable(car))
     env.define("cdr", LispCallable(cdr))
     env.define("cons", LispCallable(cons))
